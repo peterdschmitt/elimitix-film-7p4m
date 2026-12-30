@@ -5,11 +5,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#10392f;font:16px system-ui,sans-serif}main{width:min(940px,92%);margin:clamp(24px,6vh,70px) auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #c4d1c6;padding-bottom:18px}strong{letter-spacing:-1.4px;font-size:26px}strong span{color:#568632}small{letter-spacing:1.6px;text-transform:uppercase;font-size:11px;font-weight:600}h1{font:normal clamp(28px,5vw,48px) Georgia,serif;letter-spacing:-.04em;margin:30px 0 18px}video{width:100%;aspect-ratio:16/9;display:block;background:#092621;border-radius:10px}footer{margin:18px 0 32px;flex-wrap:wrap}a{color:inherit;text-underline-offset:4px;font-size:14px}button{cursor:pointer;border:0;padding:13px 22px;background:#10392f;color:white;font:600 16px system-ui;border-radius:32px}button span{color:#c3e48d;margin-right:8px}details{border-top:1px solid #c4d1c6;padding:18px 0}summary{cursor:pointer;font-weight:500}audio{width:100%;margin-top:16px}
 </style></head>
-<body><main><header><strong>Elimi<span>Tix</span></strong><small>Introduction &nbsp; / &nbsp; 02</small></header>
-<section style="margin:22px 0 32px;background:#10392f;padding:clamp(18px,4vw,36px);border-radius:14px;color:white"><small style="color:#c3e48d">Onyx &nbsp; / &nbsp; 1.05× &nbsp; / &nbsp; 11 seconds</small>
-<h1 style="margin:16px 0 20px">Meet Steve Mamat</h1>
-<button id="sample" style="background:#c3e48d;color:#10392f">▶ Play introduction</button>
-<audio id="clip" controls preload="metadata" src="steve.wav" aria-label="Onyx opening sample"></audio><p style="line-height:1.55;margin:16px 0 0;color:#f5f5ef">Meet Steve Mamat, founder and managing attorney of ElimiTix. Steve and his team help Michigan drivers fight traffic tickets and get their licenses back.</p></section>
+<body><main><header><strong>Elimi<span>Tix</span></strong><small>Narration review</small></header>
+<section style="margin:22px 0 32px;background:#10392f;padding:clamp(18px,4vw,36px);border-radius:14px;color:white"><small style="color:#c3e48d">Onyx &nbsp; / &nbsp; 1.05× &nbsp; / &nbsp; 1:12</small>
+<h1 style="margin:16px 0 20px">The story of ElimiTix</h1>
+<button id="sample" style="background:#c3e48d;color:#10392f">▶ Play full narration</button>
+<audio id="clip" controls preload="metadata" src="steve-story.wav" aria-label="Full Onyx narration"></audio><p style="line-height:1.55;margin:16px 0 0;color:#f5f5ef">AI narration by OpenAI Onyx</p></section>
 <details><summary>Previous full video</summary>
 <video controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4?v=2" aria-label="ElimiTix introduction"></video>
 <footer><button type="button"><span>▶</span>Play with sound</button><a href="film.mp4?v=2">Open video directly ↗</a></footer>
@@ -21,11 +21,11 @@ v.onplay=()=>{a.pause();b.textContent='Pause video'};v.onpause=()=>b.textContent
 const clip=document.getElementById('clip'),sample=document.getElementById('sample');
 clip.preservesPitch=true;
 clip.webkitPreservesPitch=true;
-clip.defaultPlaybackRate=1.05;
-clip.playbackRate=1.05;
+
+
 sample.onclick=()=>clip.paused?clip.play():clip.pause();
-clip.onplay=()=>{a.pause();v.pause();sample.textContent='Pause introduction'};
-clip.onpause=()=>sample.textContent='▶ Play introduction';
-clip.onended=()=>sample.textContent='▶ Replay introduction';
+clip.onplay=()=>{a.pause();v.pause();sample.textContent='Pause narration'};
+clip.onpause=()=>sample.textContent='▶ Play narration';
+clip.onended=()=>sample.textContent='▶ Replay narration';
 for(const m of [v,a])m.addEventListener('play',()=>clip.pause());
 </script></main></body></html>
