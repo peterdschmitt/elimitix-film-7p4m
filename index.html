@@ -3,30 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>ElimiTix | Michigan Traffic Defense</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#10392f;font:16px system-ui,sans-serif}main{width:min(940px,92%);margin:clamp(24px,6vh,70px) auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #c4d1c6;padding-bottom:18px}strong{letter-spacing:-1.4px;font-size:26px}strong span{color:#568632}small{letter-spacing:1.6px;text-transform:uppercase;font-size:11px;font-weight:600}h1{font:normal clamp(28px,5vw,48px) Georgia,serif;letter-spacing:-.04em;margin:30px 0 18px}video{width:100%;aspect-ratio:16/9;display:block;background:#092621;border-radius:10px}footer{margin:18px 0 32px;flex-wrap:wrap}a{color:inherit;text-underline-offset:4px;font-size:14px}button{cursor:pointer;border:0;padding:13px 22px;background:#10392f;color:white;font:600 16px system-ui;border-radius:32px}button span{color:#c3e48d;margin-right:8px}details{border-top:1px solid #c4d1c6;padding:18px 0}summary{cursor:pointer;font-weight:500}audio{width:100%;margin-top:16px}
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#10392f;font:16px system-ui,sans-serif}main{width:min(940px,92%);margin:clamp(24px,6vh,70px) auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #c4d1c6;padding-bottom:18px}strong{letter-spacing:-1.4px;font-size:26px}strong span{color:#568632}small{letter-spacing:1.6px;text-transform:uppercase;font-size:11px;font-weight:600}h1{font:normal clamp(28px,5vw,48px) Georgia,serif;letter-spacing:-.04em;margin:30px 0 18px}video{width:100%;aspect-ratio:16/9;display:block;background:#092621;border-radius:10px}footer{margin:18px 0 24px;flex-wrap:wrap}a{color:inherit;text-underline-offset:4px;font-size:14px}button{cursor:pointer;border:0;padding:13px 22px;background:#10392f;color:white;font:600 16px system-ui;border-radius:32px}button span{color:#c3e48d;margin-right:8px}details{border-top:1px solid #c4d1c6;padding:18px 0}summary{cursor:pointer;font-weight:500}audio{width:100%;margin-top:16px}
 </style></head>
-<body><main><header><strong>Elimi<span>Tix</span></strong><small>Narration review</small></header>
-<section style="margin:22px 0 32px;background:#10392f;padding:clamp(18px,4vw,36px);border-radius:14px;color:white"><small style="color:#c3e48d">Onyx &nbsp; / &nbsp; 1.05× &nbsp; / &nbsp; 1:27</small>
-<h1 style="margin:16px 0 20px">The story of ElimiTix</h1>
-<button id="sample" style="background:#c3e48d;color:#10392f">▶ Play full narration</button>
-<audio id="clip" controls preload="metadata" src="elimitix-closing.wav" aria-label="Full Onyx narration"></audio><button id="closing" style="border:1px solid #a5c2b7;margin-top:16px;font-size:15px">Play closing · 1:09</button><p style="line-height:1.55;margin:16px 0 0;color:#f5f5ef">AI narration by OpenAI Onyx</p></section>
-<details><summary>Previous full video</summary>
-<video controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4?v=2" aria-label="ElimiTix introduction"></video>
-<footer><button type="button"><span>▶</span>Play with sound</button><a href="film.mp4?v=2">Open video directly ↗</a></footer>
-<details><summary>Listen to the Onyx narration</summary><audio controls preload="none" src="narration.wav?v=2"></audio></details>
-</details><script>
-const v=document.querySelector('video'),a=document.querySelector('details details audio'),b=document.querySelector('footer button');
-b.onclick=()=>{if(!v.paused)return v.pause();v.muted=false;v.play().catch(()=>location.href='film.mp4?v=2')};
-v.onplay=()=>{a.pause();b.textContent='Pause video'};v.onpause=()=>b.textContent='Play with sound';a.onplay=()=>v.pause();
-const clip=document.getElementById('clip'),sample=document.getElementById('sample');
-clip.preservesPitch=true;
-clip.webkitPreservesPitch=true;
-
-
-document.getElementById('closing').onclick=()=>{clip.currentTime=68.88;clip.play()};
-sample.onclick=()=>clip.paused?clip.play():clip.pause();
-clip.onplay=()=>{a.pause();v.pause();sample.textContent='Pause narration'};
-clip.onpause=()=>sample.textContent='▶ Play narration';
-clip.onended=()=>sample.textContent='▶ Replay narration';
-for(const m of [v,a])m.addEventListener('play',()=>clip.pause());
-</script></main></body></html>
+<body><main><header><strong>Elimi<span>Tix</span></strong><small>Michigan &nbsp; / &nbsp; 01:27</small></header>
+<h1>The story of ElimiTix</h1>
+<video playsinline controls preload="metadata" poster="steve-opening.jpg" src="elimitix-story.mp4" aria-label="The story of ElimiTix with Steven Mamat and open captions"></video>
+<footer><button type="button" id="play"><span>▶</span>Play with sound</button><a href="elimitix-story.mp4">Open video directly ↗</a></footer>
+<details><summary>Listen to the narration only</summary>
+<audio controls preload="none" src="elimitix-closing.wav" aria-label="Full Onyx narration"></audio>
+<button type="button" id="closing" style="margin-top:12px">Play closing · 1:09</button></details>
+<p style="font-size:14px;color:#4d675c">AI narration by OpenAI Onyx</p>
+</main><script>
+const video=document.querySelector('video'),voice=document.querySelector('audio'),play=document.getElementById('play');
+play.onclick=()=>{if(!video.paused)return video.pause();video.muted=false;video.play().catch(()=>location.href='elimitix-story.mp4')};
+video.onplay=()=>{voice.pause();play.textContent='Pause video'};
+video.onpause=()=>play.textContent='Play with sound';
+video.onended=()=>play.textContent='Replay video';
+voice.onplay=()=>video.pause();
+document.getElementById('closing').onclick=()=>{voice.currentTime=68.88;voice.play()};
+</script></body></html>
